@@ -1,5 +1,11 @@
 # Change Log
 
+## 7.1.2
+
+- Stage npm releases from the publish workflow instead of publishing directly
+- Upload coverage to Codecov with OIDC instead of a token
+- Pin Biome to an exact version
+
 ## 7.1.1
 
 - Only read files that match the migration file pattern and the filter. Other files in the migrations directory are no longer read, so one that cannot be read (e.g. no permission, a dangling symlink, too large) no longer fails the scan
