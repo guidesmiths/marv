@@ -1,5 +1,9 @@
 # Change Log
 
+## 7.1.1
+
+- Only read files that match the migration file pattern and the filter. Other files in the migrations directory are no longer read, so one that cannot be read (e.g. no permission, a dangling symlink, too large) no longer fails the scan
+
 ## 7.1.0
 
 - Add the `ACCEPT` directive, listing stored checksums of deliberately changed migrations that checksum validation should accept
