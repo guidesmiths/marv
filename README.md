@@ -85,16 +85,16 @@ See [marv-pg-driver](https://www.npmjs.com/package/marv-pg-driver) for an exampl
 
 A driver is an object with the following methods. Each method may either return a promise (preferred) or accept a callback as its final argument. Marv awaits whichever the driver provides, so existing callback drivers continue to work.
 
-| Method | Purpose |
-| --- | --- |
-| `connect()` | Open a connection to the database |
-| `ensureMigrations()` | Create the migrations table if it does not already exist |
-| `lockMigrations()` | Acquire a lock so that only one process runs migrations at a time |
-| `getMigrations()` | Resolve the list of previously applied migrations |
+| Method                    | Purpose                                                                          |
+| ------------------------- | -------------------------------------------------------------------------------- |
+| `connect()`               | Open a connection to the database                                                |
+| `ensureMigrations()`      | Create the migrations table if it does not already exist                         |
+| `lockMigrations()`        | Acquire a lock so that only one process runs migrations at a time                |
+| `getMigrations()`         | Resolve the list of previously applied migrations                                |
 | `runMigration(migration)` | Apply a migration and, unless `migration.directives.audit` is `false`, record it |
-| `unlockMigrations()` | Release the lock |
-| `dropMigrations()` | Drop the migrations table (used by `marv.drop`) |
-| `disconnect()` | Close the connection |
+| `unlockMigrations()`      | Release the lock                                                                 |
+| `dropMigrations()`        | Drop the migrations table (used by `marv.drop`)                                  |
+| `disconnect()`            | Close the connection                                                             |
 
 ```js
 module.exports = (options) => ({
@@ -291,11 +291,11 @@ Marv records an MD5 checksum of every migration it applies, but by default never
 await marv.migrate(migrations, driver(options), { checksums: 'error' });
 ```
 
-| Value | Behaviour |
-| --- | --- |
-| `ignore` | Never compare checksums (the default) |
-| `warn` | Report each changed migration with `console.warn` and carry on |
-| `error` | Fail before running anything if an applied migration has changed |
+| Value    | Behaviour                                                        |
+| -------- | ---------------------------------------------------------------- |
+| `ignore` | Never compare checksums (the default)                            |
+| `warn`   | Report each changed migration with `console.warn` and carry on   |
+| `error`  | Fail before running anything if an applied migration has changed |
 
 Marv compares the stored checksum with the checksum of the migration it has been given, so a migration that supplies its own `checksum` is compared on that. Migrations recorded without a checksum are skipped, as are repeatable migrations (`audit = false`), because they are never recorded.
 
@@ -323,6 +323,7 @@ Directives allow you to customise the behaviour of migrations. You can specify d
    ```
 
 1. Using a specially formed comment in a migration file
+
    ```sql
    -- @MARV AUDIT = false
    INSERT INTO foo (id, name) VALUES
