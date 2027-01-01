@@ -5,6 +5,9 @@ on: [push, pull_request]
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
     strategy:
       matrix:
         node-version: [22.x, 24.x, 26.x]
@@ -23,6 +26,6 @@ jobs:
       - uses: codecov/codecov-action@v7
         if: matrix.node-version == '24.x'
         with:
-          token: ${{ secrets.CODECOV_TOKEN }}
+          use_oidc: true
           files: coverage/lcov.info
           fail_ci_if_error: true
